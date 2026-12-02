@@ -12,6 +12,7 @@
 \usepackage[indonesian]{babel}
 \usepackage{csquotes}
 \usepackage{etoolbox}
+\usepackage{enumitem}
 \usepackage{longtable,array,booktabs}
 \usepackage[hyphens]{url}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
@@ -24,6 +25,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 \Urlmuskip=0mu plus 1mu\relax
+\setlist{nosep,leftmargin=1.6em}
 
 % ---------- Sitasi: biblatex + bibtex (gaya dapat diganti) ----------
 \ifdefstring{\gayasitasi}{apa}{\newcommand{\urutan}{nyt}}{\newcommand{\urutan}{none}}
@@ -141,6 +143,63 @@ Teks & Terdapat klaim yang tidak mencantumkan sitasi pendukung. & Teks & Perbaik
 \subsection*{1.3 Paragraf perbaikan}
 Perkembangan pemrosesan bahasa alami didukung oleh penggunaan model berbasis \textit{transformer} yang mampu memahami konteks bahasa secara lebih baik. Salah satu model yang berpengaruh adalah BERT, yang diperkenalkan oleh \textcite{devlin2019bert} melalui pendekatan \textit{pre-training} dua arah dan berhasil menunjukkan kinerja tinggi pada berbagai tugas pemrosesan bahasa alami. Sejalan dengan perkembangan tersebut, penggunaan \textit{Large Language Models} (LLM) mulai dimanfaatkan untuk membantu proses anotasi teks. \textcite{heseltine2024llm} menunjukkan bahwa GPT-4 mampu melakukan klasifikasi sentimen dengan akurasi 81,7\% dan 80,6\%, meskipun hasilnya masih sedikit di bawah kesepakatan antarpelabel manusia sebesar 87,2\%. Selain kemampuan model, kualitas penelitian juga bergantung pada dokumentasi dataset yang memadai agar data dapat dipahami dan digunakan kembali \parencite{gebru2021datasheets}. Di sisi lain, \textcite{simkin2003read} memperkirakan bahwa hanya sekitar 20\% penulis yang mengutip suatu artikel benar-benar membaca sumber aslinya. Hal ini menunjukkan pentingnya ketelitian dalam memilih, memeriksa, dan menyitasi referensi ilmiah.
 \nocite{buolamwini2018gender,harper2015movielens,iso25010}
+\end{refsection}
+
+% ============================================================================
+% BAGIAN 2
+% ============================================================================
+\begin{refsection}
+\section*{Bagian 2 \textperiodcentered{} Mengutip dari sumber Anda sendiri}
+
+\subsection*{2.1 Kutipan langsung}
+\textit{Sumber A: Alghamdi et al.}\par
+``The findings of this research provide validation and overall support of the proposed value propositions with 12 identification-confirmed, newly emerged and designed architectural requirements, each of which can successfully contribute to overcoming barriers to government cloud projects.'' \parencite[p.~477]{alghamdi2021validation}
+
+\subsection*{2.2 Parafrase}
+\textcite{risco2021serverless} mengembangkan sebuah arsitektur berbasis komponen open-source untuk menjalankan aplikasi pengolahan data yang disusun dalam bentuk workflow dan dikemas menggunakan Docker. Arsitektur tersebut memungkinkan aplikasi memperoleh sumber daya secara fleksibel dari cloud lokal (\textit{on-premises}) serta beralih secara otomatis ke cloud publik melalui mekanisme serverless berbasis peristiwa. Pendekatan ini mendukung pelaksanaan workflow pengolahan data di berbagai lingkungan komputasi dalam cloud continuum.
+
+\subsection*{2.3 Telusur satu klaim}
+\textbf{(a) Kalimat klaim di A dan nomor rujukannya}
+
+\begin{quote}
+Pada bagian pembahasan mengenai \textit{Service Level Agreement} (SLA), Paper A \parencite{alghamdi2021validation} menyatakan bahwa El-Gazzar et al.\ [6] menemukan SLA sebagai salah satu dari 18 tantangan utama dalam adopsi \textit{cloud computing}. Paper A juga menyebutkan bahwa SLA diidentifikasi sebagai tanggung jawab penyedia layanan cloud.
+\end{quote}
+
+\textbf{(b) Bagian atau halaman di C yang membahasnya} \;(Paper C: \cite{elgazzar2016understanding})
+\begin{enumerate}
+\item Halaman jurnal 69, bagian 4.1 ``Final Results of the Delphi Study''. Penulis menjelaskan bahwa kelompok akademisi menempatkan isu ``weak undetailed Service Level Agreements (SLAs) from providers'' sebagai isu peringkat pertama.
+\item Halaman jurnal 70, Table 3. Tabel ini menunjukkan bahwa isu SLA berada pada peringkat 7 berdasarkan gabungan peringkat (\textit{combined ranking}), sedangkan pada kelompok akademisi (A) berada di peringkat 1, kelompok klien (C) di peringkat 13, dan kelompok penyedia (P) di peringkat 13.
+\item Halaman jurnal 76, pada pembahasan hasil wawancara. Penulis menyampaikan pandangan kelompok penyedia bahwa transparansi SLA merupakan tanggung jawab klien, bukan penyedia.
+\end{enumerate}
+
+\textbf{(c) Penilaian:} \textit{sebagian sesuai}
+
+\begin{quote}
+Paper C mendukung pernyataan bahwa SLA merupakan salah satu tantangan dalam adopsi \textit{cloud computing}. Hal ini terlihat dari Table 3, yang menunjukkan bahwa isu SLA berada di peringkat 7 berdasarkan gabungan peringkat dan peringkat 1 pada kelompok akademisi. Namun, pernyataan Paper A bahwa SLA secara jelas diidentifikasi sebagai tanggung jawab penyedia cloud tidak sepenuhnya sesuai dengan Paper C. Pada halaman 76, Paper C justru menjelaskan bahwa kelompok penyedia menganggap transparansi SLA sebagai tanggung jawab klien. Dengan demikian, bagian pertama klaim didukung, tetapi bagian mengenai tanggung jawab penyedia perlu diberi konteks karena terdapat perbedaan pandangan antarkelompok responden.
+\end{quote}
+
+\textbf{(d) Cara mengutip klaim itu di tulisan sendiri}
+\begin{quote}
+Mengutip langsung Paper C \parencite{elgazzar2016understanding}, bukan menggunakan sitasi sekunder dari Paper A. Alasannya, Paper C merupakan sumber asli penelitian dan sekarang teks lengkapnya sudah dapat diperiksa. Selain itu, membaca sumber asli membantu menghindari kesalahan dalam memahami hasil penelitian, terutama karena terdapat perbedaan pandangan antara kelompok akademisi, klien, dan penyedia layanan cloud.
+\end{quote}
+
+\subsection*{2.4 Satu sumber non-paper}
+\textbf{a. Identitas sumber}
+\begin{enumerate}[label=\arabic*.]
+\item Nama perangkat lunak: Kubernetes (K8s)
+\item Jenis sumber: Perangkat lunak \textit{open-source}
+\item Pengembang/organisasi: Kubernetes Project
+\item Fungsi: Mengelola aplikasi berbasis kontainer pada beberapa \textit{host}, termasuk mekanisme \textit{deployment}, pemeliharaan, dan penskalaan aplikasi.
+\end{enumerate}
+
+\textbf{b. Entri daftar pustaka (\ifdefstring{\gayasitasi}{apa}{APA 7}{IEEE})}\par
+Entri: \fullcite{kubernetes}\par
+Sitasi di dalam teks: \parencite{kubernetes}.
+
+\textbf{c. Petunjuk sitasi dari pembuat}\par
+Pada halaman utama yang diperiksa, tidak terlihat berkas CITATION.cff atau petunjuk khusus mengenai format sitasi yang harus digunakan. Karena itu, entri di atas disusun menggunakan informasi nama proyek dan alamat repositori resminya. GitHub sendiri menyediakan fitur \textit{Cite this repository} apabila pengelola repositori menambahkan berkas CITATION.cff; berkas tersebut menjadi tempat pengembang menyampaikan cara sitasi yang disarankan.
+
+\printbibliography[heading=daftar,title={\judulpustaka\ Bagian 2}]
 \end{refsection}
 
 \end{document}
