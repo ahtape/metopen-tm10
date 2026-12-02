@@ -14,6 +14,7 @@
 \usepackage{etoolbox}
 \usepackage{enumitem}
 \usepackage{longtable,array,booktabs}
+\usepackage{ulem}\normalem
 \usepackage[hyphens]{url}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
 \usepackage{xcolor}
@@ -77,6 +78,7 @@
 
 % ---------- Makro bantu ----------
 \newcommand{\akses}[1]{\par\smallskip Diakses #1}
+\newcommand{\sumber}[1]{\ifdefstring{\gayasitasi}{apa}{\textcite{#1}}{\textcite{#1} (\citeyear{#1})}, \textit{\citetitle{#1}}}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 \begin{document}
@@ -200,6 +202,87 @@ Sitasi di dalam teks: \parencite{kubernetes}.
 Pada halaman utama yang diperiksa, tidak terlihat berkas CITATION.cff atau petunjuk khusus mengenai format sitasi yang harus digunakan. Karena itu, entri di atas disusun menggunakan informasi nama proyek dan alamat repositori resminya. GitHub sendiri menyediakan fitur \textit{Cite this repository} apabila pengelola repositori menambahkan berkas CITATION.cff; berkas tersebut menjadi tempat pengembang menyampaikan cara sitasi yang disarankan.
 
 \printbibliography[heading=daftar,title={\judulpustaka\ Bagian 2}]
+\end{refsection}
+
+% ============================================================================
+% BAGIAN 3
+% ============================================================================
+\begin{refsection}
+\section*{Bagian 3 \textperiodcentered{} Matriks dan paragraf sintesis}
+
+\subsection*{3.1 Lima sumber}
+\nocite{alghamdi2021validation,risco2021serverless,farahani2024minisurvey,farahani2024heftless,dasilva2025hsmflow}
+{\footnotesize\setstretch{1.05}
+\begin{longtable}{@{}P{0.8cm}P{6.3cm}P{3.6cm}P{1.0cm}P{3.0cm}@{}}
+\toprule
+\textbf{No} & \textbf{Sumber} & \textbf{Jenis publikasi} & \textbf{Tahun} & \textbf{Keterangan} \\
+\midrule\endfirsthead
+\toprule
+\textbf{No} & \textbf{Sumber} & \textbf{Jenis publikasi} & \textbf{Tahun} & \textbf{Keterangan} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+1 & \textcite{alghamdi2021validation}: \citetitle{alghamdi2021validation} & Jurnal, \textit{Procedia Computer Science}, vol.\ 181, hlm.\ 477--486. & 2021 & Membahas hambatan \textit{cloud computing} dan kebutuhan arsitektur dari perspektif penyedia layanan. \\[3pt]
+2 & \textcite{risco2021serverless}: \citetitle{risco2021serverless} & Jurnal, \textit{Journal of Grid Computing}, vol.\ 19, artikel 30. & 2021 & Membahas penerapan \textit{serverless workflow} pada aplikasi berbasis kontainer di \textit{cloud continuum}. \\[3pt]
+3 & \textcite{farahani2024minisurvey}: \citetitle{farahani2024minisurvey} & Konferensi, \textit{ACM/SPEC ICPE '24 Companion}. & 2024 & Mengulas peluang, sistem pengelolaan \textit{workflow}, dan tantangan \textit{serverless} pada \textit{computing continuum}. \\[3pt]
+4 & \textcite{farahani2024heftless}: \citetitle{farahani2024heftless} & Konferensi, \textit{IEEE International Conference on Cluster Computing (CLUSTER)}. & 2024 & Membahas optimasi orkestrasi \textit{workflow serverless} berdasarkan waktu penyelesaian dan biaya. \\[3pt]
+5 & \textcite{dasilva2025hsmflow}: \citetitle{dasilva2025hsmflow} & Konferensi, \textit{ACM/IFIP International Middleware Conference}. & 2025 & Membahas \textit{benchmarking workflow serverless} untuk kebutuhan HPC. \\
+\end{longtable}}
+
+\subsection*{3.2 Matriks sintesis}
+{\scriptsize\setstretch{1.0}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}P{2.15cm}P{2.1cm}P{2.1cm}P{2.1cm}P{2.1cm}P{2.1cm}P{2.1cm}@{}}
+\toprule
+\textbf{Sumber} & \textbf{Masalah} & \textbf{Metode/ jenis riset} & \textbf{Data} & \textbf{Hasil utama} & \textbf{Keterbatasan} & \textbf{Kaitan dengan topik} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Sumber} & \textbf{Masalah} & \textbf{Metode/ jenis riset} & \textbf{Data} & \textbf{Hasil utama} & \textbf{Keterbatasan} & \textbf{Kaitan dengan topik} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+\sumber{alghamdi2021validation} &
+Hambatan teknis \textit{cloud computing} pada proyek pemerintah dan kebutuhan arsitektur untuk mengatasinya. &
+Studi kasus kualitatif menggunakan wawancara semi-terstruktur dan analisis tematik. &
+Sembilan partisipan dari tiga penyedia cloud di Arab Saudi. &
+Memvalidasi empat proposisi dan menghasilkan 12 persyaratan arsitektur. &
+Konteks terbatas pada tiga penyedia cloud di Arab Saudi; penerapan TOGAF ADM terkendala waktu. &
+Memberikan perspektif tentang persyaratan arsitektur dan tata kelola lingkungan cloud. \\[4pt]
+\sumber{risco2021serverless} &
+Pemrosesan data membutuhkan elastisitas dan dukungan eksekusi lintas cloud lokal serta cloud publik. &
+Pengembangan platform dan evaluasi melalui studi kasus. &
+\textit{Workflow} video kesehatan masyarakat untuk mendeteksi orang tanpa masker. &
+Menggabungkan Kubernetes lokal dan AWS Lambda untuk pemrosesan lokal serta \textit{cloud bursting}. &
+Evaluasi berfokus pada satu kasus penggunaan; generalisasi ke aplikasi lain perlu diuji. &
+Paling langsung relevan karena menerapkan \textit{serverless workflow} pada lingkungan \textit{cloud continuum}. \\[4pt]
+\sumber{farahani2024minisurvey} &
+Pengelolaan \textit{workflow serverless} lintas cloud, \textit{fog}, dan \textit{edge} menghadapi tantangan orkestrasi. &
+\textit{Mini-survey}, penyusunan taksonomi, dan tinjauan sistem \textit{workflow management}. &
+Literatur dan sistem \textit{Workflow Management System} (WMS) yang telah dikembangkan. &
+Mengidentifikasi kemampuan WMS serta tantangan \textit{cold start}, distribusi data, biaya, SLO, dan energi. &
+Berupa tinjauan literatur; tidak menyajikan eksperimen implementasi baru. &
+Menjadi landasan konsep, klasifikasi sistem, dan identifikasi tantangan \textit{serverless workflow}. \\[4pt]
+\sumber{farahani2024heftless} &
+Penjadwalan \textit{batch workflow serverless} perlu mempertimbangkan waktu penyelesaian dan biaya pada sumber daya heterogen. &
+Pemodelan optimasi \textit{Binary Integer Linear Programming} dan pengembangan heuristik berbasis HEFT. &
+Dua aplikasi \textit{workflow} berbasis \textit{machine learning} pada \textit{testbed} 325 \textit{instance} dan AWS Lambda. &
+HEFTLess menurunkan waktu penyelesaian \textit{batch} hingga 54\% dan biaya hingga 34\% pada skenario 300 permintaan. &
+Optimasi belum memasukkan efisiensi energi dan jejak karbon. &
+Memberikan pendekatan orkestrasi dan penjadwalan untuk pemrosesan \textit{workflow} lintas \textit{continuum}. \\[4pt]
+\sumber{dasilva2025hsmflow} &
+Peneliti membutuhkan \textit{benchmark} dan pengelola \textit{workflow} untuk mengevaluasi \textit{serverless} pada \textit{scientific workflow}. &
+Tutorial dan demonstrasi integrasi \textit{framework}. &
+\textit{Workflow} sintetis dan realistis, WfCommons, HSMFlow, Knative, serta National Data Platform. &
+Mendemonstrasikan pembuatan \textit{benchmark}, eksekusi \textit{workflow}, pemantauan, dan analisis hasil. &
+Berorientasi tutorial; tidak menyajikan evaluasi komparatif sebagai hasil utama. &
+Memberikan referensi alat dan proses pengujian untuk evaluasi \textit{serverless workflow}. \\
+\end{longtable}}
+
+\subsection*{3.3 Paragraf sintesis}
+Penelitian mengenai \textit{cloud computing} menunjukkan bahwa keberhasilan penerapan layanan cloud tidak hanya bergantung pada ketersediaan infrastruktur, tetapi juga pada pemenuhan kebutuhan arsitektur dan pengelolaan sumber daya. \textcite{alghamdi2021validation} mengidentifikasi 12 persyaratan arsitektur untuk mengatasi hambatan teknis \textit{cloud computing} berdasarkan studi kasus pada penyedia cloud. Pada sisi implementasi, \textcite{risco2021serverless} mengembangkan platform \textit{serverless workflow} yang mengintegrasikan Kubernetes pada lingkungan \textit{on-premises} dengan AWS Lambda untuk mendukung pemrosesan data secara fleksibel di \textit{cloud continuum}. Selanjutnya, \textcite{farahani2024minisurvey} melalui \textit{mini-survey} menguraikan kemampuan sistem \textit{workflow management} serta tantangan seperti \textit{cold start}, distribusi data, penyimpanan, dan pengelolaan biaya. \textbf{Secara umum, penelitian-penelitian tersebut memperlihatkan pola bahwa penerapan \textit{serverless workflow} pada \textit{cloud continuum} membutuhkan integrasi sumber daya lintas lingkungan, mekanisme orkestrasi yang tepat, serta pengelolaan kinerja dan biaya.} Dari sisi optimasi, \textcite{farahani2024heftless} memperkenalkan HEFTLess yang mengoptimalkan waktu penyelesaian dan biaya melalui penjadwalan fungsi pada lapisan cloud, \textit{fog}, dan \textit{edge}. Sementara itu, \textcite{dasilva2025hsmflow} memperkenalkan integrasi HSMFlow dan WfCommons untuk mendukung pembuatan \textit{benchmark} serta pengujian \textit{workflow serverless} pada platform Knative. Meskipun demikian, penelitian-penelitian tersebut masih memiliki fokus yang berbeda, mulai dari validasi arsitektur, pengembangan platform, survei sistem, optimasi penjadwalan, hingga \textit{benchmarking}. \uline{Dengan demikian, masih diperlukan kajian yang menganalisis penerapan \textit{serverless workflow} secara menyeluruh untuk mendukung pemrosesan aplikasi pada lingkungan \textit{cloud continuum}, khususnya dengan mempertimbangkan integrasi komponen, kebutuhan aplikasi, kinerja, dan efisiensi sumber daya secara bersamaan.}
+
+\subsection*{3.4 Refleksi}
+Kolom keterbatasan paling membantu saya menemukan celah penelitian karena menunjukkan aspek yang belum dibahas atau masih perlu dikembangkan dari setiap penelitian. Misalnya, penelitian \textcite{risco2021serverless} berfokus pada satu studi kasus, sedangkan HEFTLess belum mempertimbangkan efisiensi energi dan jejak karbon sebagai tujuan optimasi. Sementara itu, \textit{mini-survey} \textcite{farahani2024minisurvey} memetakan tantangan pengelolaan \textit{workflow}, tetapi tidak melakukan eksperimen baru. Perbandingan keterbatasan tersebut membantu saya melihat peluang penelitian untuk menganalisis penerapan \textit{serverless workflow} secara lebih menyeluruh pada lingkungan \textit{cloud continuum}.
+
+\printbibliography[heading=daftar,title={\judulpustaka\ Bagian 3}]
 \end{refsection}
 
 \end{document}
