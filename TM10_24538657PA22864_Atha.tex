@@ -1,5 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 
+\newcommand{\gayasitasi}{ieee} % <-- ieee | apa
+
+% ---------- Tata letak: A4, 11 pt, spasi 1,15 ----------
 \usepackage[a4paper,left=2cm,right=2cm,top=1.8cm,bottom=1.8cm]{geometry}
 \usepackage{setspace}
 \setstretch{1.15}
@@ -7,9 +10,72 @@
 \usepackage[utf8]{inputenc}
 \usepackage{mathptmx}
 \usepackage[indonesian]{babel}
-\usepackage{booktabs}
+\usepackage{csquotes}
+\usepackage{etoolbox}
+\usepackage{longtable,array,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{2pt}
+\titlespacing*{\subsection}{0pt}{6pt}{1pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
+\Urlmuskip=0mu plus 1mu\relax
+
+% ---------- Sitasi: biblatex + bibtex (gaya dapat diganti) ----------
+\ifdefstring{\gayasitasi}{apa}{\newcommand{\urutan}{nyt}}{\newcommand{\urutan}{none}}
+\usepackage[
+  backend=bibtex,
+  style=\gayasitasi,
+  sorting=\urutan,
+  maxcitenames=2,mincitenames=1,
+  giveninits=true,
+  urldate=long,
+  url=true,doi=true,isbn=false,eprint=false
+]{biblatex}
+\addbibresource{TM10_24538657PA22864_Atha.bib}
+
+\ifdefstring{\gayasitasi}{apa}{%
+  \DeclareLanguageMapping{indonesian}{english-apa}%
+  \newcommand{\judulpustaka}{Referensi}%
+}{%
+  \DeclareLanguageMapping{indonesian}{english}%
+  \DefineBibliographyStrings{indonesian}{%
+    andothers   = \mkbibemph{et al\adddot},
+    chapter     = ch\adddot,
+    editor      = Ed\adddot,
+    editors     = Eds\adddot,
+    mathesis    = M\adddot S\adddot\addspace thesis,
+    phdthesis   = Ph\adddot D\adddot\addspace dissertation,
+    techreport  = Tech\adddot\addspace Rep\adddot,
+    url         = [Online]\adddot\addspace Available,
+    june        = Jun\adddot,
+    july        = Jul\adddot,
+    september   = Sep\adddot,
+    january = Jan\adddot, february = Feb\adddot, march = Mar\adddot, april = Apr\adddot,
+    august = Aug\adddot, october = Oct\adddot, november = Nov\adddot, december = Dec\adddot,
+    urlseen     = Accessed:,
+  }%
+  \DeclareFieldFormat[misc]{title}{\mkbibquote{#1\isdot}}%
+  \ExecuteBibliographyOptions{minbibnames=1,maxbibnames=6}%
+  \newcommand{\judulpustaka}{Daftar Pustaka}%
+}
+\DeclareQuoteAlias{american}{indonesian}
+\DeclareDelimFormat[textcite]{finalnamedelim}{\addspace dan\addspace}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\setlength{\bibitemsep}{1pt}
+\renewcommand*{\bibfont}{\footnotesize}
+
+\defbibheading{daftar}{\par\smallskip\noindent\textbf{#1}\par\nopagebreak}
+
+% ---------- Makro bantu ----------
+\newcommand{\akses}[1]{\par\smallskip Diakses #1}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 \begin{document}
 \pagestyle{plain}
@@ -30,5 +96,51 @@ Topik & Cloud Computing \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+% ============================================================================
+% BAGIAN 1
+% ============================================================================
+\begin{refsection}
+\section*{Bagian 1 \textperiodcentered{} Audit daftar pustaka}
+
+\subsection*{1.1 Tabel audit}
+{\footnotesize\setstretch{1.05}
+\begin{longtable}{@{}P{0.9cm}P{4.6cm}P{5.3cm}P{3.9cm}@{}}
+\toprule
+\textbf{No} & \textbf{Kesalahan yang ditemukan} & \textbf{Bukti (URL/DOI + tanggal akses)} & \textbf{Tindakan: perbaiki / ganti / hapus} \\
+\midrule\endfirsthead
+\toprule
+\textbf{No} & \textbf{Kesalahan yang ditemukan} & \textbf{Bukti (URL/DOI + tanggal akses)} & \textbf{Tindakan: perbaiki / ganti / hapus} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+[1] & Tahun dan jenis publikasi tidak tepat. BERT diterbitkan dalam prosiding NAACL-HLT 2019, bukan hanya \textit{arXiv preprint} 2018. &
+\url{https://aclanthology.org/N19-1423/}\akses{2 Desember 2026 pukul 13.02} & Perbaiki metadata ke publikasi konferensi 2019. \\[3pt]
+[2] & Tahun 2018 menunjukkan tahun publikasi awal di arXiv. Artikel ini kemudian diterbitkan di \textit{Communications of the ACM} pada 2021. &
+\url{https://dl.acm.org/doi/10.1145/3458723}\akses{2 Desember 2026 pukul 13.04} & Gunakan versi jurnal 2021. \\[3pt]
+[3] & Judul standar ISO tidak lengkap. Nomor ISO/IEC 25010:2011 benar, tetapi judul resminya lebih panjang. Standar ini juga sudah ditarik (\textit{withdrawn}). &
+\url{https://www.iso.org/standard/35733.html}\akses{2 Desember 2026 pukul 13.07} & Perbaiki judul dan jelaskan status standar. \\[3pt]
+[4] & DOI dan nomor edisi jurnal belum dicantumkan dalam daftar pustaka. Referensi sebenarnya valid, tetapi informasi bibliografinya belum lengkap. &
+\url{https://doi.org/10.25088/ComplexSystems.14.3.269}\akses{2 Desember 2026 pukul 13.11} & Perbaiki metadata dengan menambahkan nomor edisi (no.\ 3) dan DOI. \\[3pt]
+[5] & Referensi belum lengkap karena tidak mencantumkan volume prosiding dan halaman. Nama publikasi konferensi juga perlu diperjelas. &
+\url{https://proceedings.mlr.press/v81/buolamwini18a.html}\akses{2 Desember 2026 pukul 13.14} & Lengkapi metadata prosiding PMLR. \\[3pt]
+[6] & Dataset benar-benar tersedia, tetapi entri belum mengikuti petunjuk sitasi pembuat dataset. GroupLens meminta pengguna mengutip paper Harper dan Konstan (2015). &
+\url{https://dl.acm.org/doi/10.1145/2827872}\akses{2 Desember 2026 pukul 13.19} & Ganti entri dengan referensi paper yang direkomendasikan pembuat dataset. \\[3pt]
+[7] & ChatGPT merupakan produk nyata, tetapi halaman produk bukan sumber ilmiah yang membuktikan klaim akurasi setara manusia dalam pelabelan sentimen. &
+\url{https://chatgpt.com}\akses{2 Desember 2026 pukul 13.23} & Ganti dengan penelitian ilmiah yang relevan atau hapus klaim. \\[3pt]
+[8] & Judul dan DOI yang dicantumkan tidak berhasil diverifikasi melalui penelusuran DOI dan pencarian judul artikel. Indikasi kuat referensi fiktif. &
+\url{https://www.google.com/search?q=10.1109\%2FACCESS.2023.0451022}\akses{2 Desember 2026 pukul 13.27} & Hapus dan jangan pertahankan tanpa bukti sumber asli. \\[3pt]
+Teks & Terdapat ketidakkonsistenan penggunaan gaya sitasi dalam paragraf. & Teks & Perbaiki: Samakan seluruh sitasi dengan gaya IEEE. \\[3pt]
+Teks & Terdapat klaim yang menggunakan sumber tidak valid atau tidak dapat diverifikasi. & Teks & Hapus: Hilangkan klaim yang tidak memiliki sumber pendukung yang valid. \\[3pt]
+Teks & Terdapat klaim yang tidak didukung oleh referensi yang digunakan. & Teks & Ganti: Gunakan sumber penelitian ilmiah yang relevan dan dapat dipercaya. \\[3pt]
+Teks & Terdapat klaim yang tidak mencantumkan sitasi pendukung. & Teks & Perbaiki: Tambahkan sitasi dari referensi yang sesuai. \\
+\end{longtable}}
+
+\subsection*{1.2 Daftar pustaka perbaikan}
+\printbibliography[heading=daftar,title={\judulpustaka}]
+
+\subsection*{1.3 Paragraf perbaikan}
+Perkembangan pemrosesan bahasa alami didukung oleh penggunaan model berbasis \textit{transformer} yang mampu memahami konteks bahasa secara lebih baik. Salah satu model yang berpengaruh adalah BERT, yang diperkenalkan oleh \textcite{devlin2019bert} melalui pendekatan \textit{pre-training} dua arah dan berhasil menunjukkan kinerja tinggi pada berbagai tugas pemrosesan bahasa alami. Sejalan dengan perkembangan tersebut, penggunaan \textit{Large Language Models} (LLM) mulai dimanfaatkan untuk membantu proses anotasi teks. \textcite{heseltine2024llm} menunjukkan bahwa GPT-4 mampu melakukan klasifikasi sentimen dengan akurasi 81,7\% dan 80,6\%, meskipun hasilnya masih sedikit di bawah kesepakatan antarpelabel manusia sebesar 87,2\%. Selain kemampuan model, kualitas penelitian juga bergantung pada dokumentasi dataset yang memadai agar data dapat dipahami dan digunakan kembali \parencite{gebru2021datasheets}. Di sisi lain, \textcite{simkin2003read} memperkirakan bahwa hanya sekitar 20\% penulis yang mengutip suatu artikel benar-benar membaca sumber aslinya. Hal ini menunjukkan pentingnya ketelitian dalam memilih, memeriksa, dan menyitasi referensi ilmiah.
+\nocite{buolamwini2018gender,harper2015movielens,iso25010}
+\end{refsection}
 
 \end{document}
